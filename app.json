@@ -2,26 +2,26 @@
   "expo": {
     "name": "APEX",
     "slug": "apex-biometrics",
-    "version": "2.1.0",
+    "version": "3.0.0",
     "orientation": "portrait",
     "icon": "./icon.png",
     "userInterfaceStyle": "dark",
+    "backgroundColor": "#05070B",
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.perso.apexring",
       "icon": "./icon.png",
       "infoPlist": {
-        "NSBluetoothAlwaysUsageDescription": "APEX utilise le Bluetooth pour synchroniser vos données biométriques et votre sommeil en temps réel.",
-        "NSBluetoothPeripheralUsageDescription": "Synchronisation continue avec votre bague APEX.",
-        "UIBackgroundModes": ["bluetooth-central", "fetch"]
+        "NSBluetoothAlwaysUsageDescription": "APEX se connecte à votre bague pour récupérer votre sommeil, votre pouls et votre récupération.",
+        "UIBackgroundModes": [
+          "bluetooth-central"
+        ]
       }
     },
     "android": {
       "package": "com.perso.apexring",
       "icon": "./icon.png",
       "permissions": [
-        "android.permission.BLUETOOTH",
-        "android.permission.BLUETOOTH_ADMIN",
         "android.permission.BLUETOOTH_SCAN",
         "android.permission.BLUETOOTH_CONNECT",
         "android.permission.ACCESS_FINE_LOCATION"
@@ -32,8 +32,11 @@
         "react-native-ble-plx",
         {
           "isBackgroundEnabled": true,
-          "modes": ["peripheral", "central"],
-          "bluetoothAlwaysPermission": "Autoriser APEX à synchroniser votre bague en arrière-plan."
+          "modes": [
+            "central"
+          ],
+          "neverForLocation": true,
+          "bluetoothAlwaysPermission": "APEX se connecte à votre bague pour récupérer votre sommeil, votre pouls et votre récupération."
         }
       ]
     ]
